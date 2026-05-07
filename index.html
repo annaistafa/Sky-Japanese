@@ -1,0 +1,309 @@
+# Sky-Japanese
+Sky Japanese adalah platform belajar bahasa Jepang yang dirancang khusus untuk pemula hingga persiapan JLPT N5. Dengan materi yang mudah dipahami, latihan interaktif, serta pembelajaran yang menyenangkan, Sky Japanese membantu pelajar mempelajari hiragana, katakana, kanji dasar, kosakata, tata bahasa, dan percakapan sehari-hari secara bertahap.
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Japanese - JLPT N5 Dashboard</title>
+    <style>
+        :root {
+            /* Palette Sky Japanese: Biru Langit & Putih Awan */
+            --sky-main: #00a8e8;
+            --sky-light: #e1f5fe;
+            --sky-bg: #f0faff;
+            --cloud-white: #ffffff;
+            --text-dark: #2c3e50;
+            --accent-green: #4caf50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--sky-bg);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 260px;
+            background: var(--cloud-white);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #d1e9f6;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.02);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            color: var(--sky-main);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: #546e7a;
+        }
+
+        nav li.active {
+            background: var(--sky-main);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 168, 232, 0.3);
+        }
+
+        nav li:hover:not(.active) {
+            background: var(--sky-light);
+            color: var(--sky-main);
+        }
+
+        /* Main Area */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+        }
+
+        .user-greeting h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .status-badge {
+            background: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1.5px solid #b3e5fc;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Layout Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 168, 232, 0.05);
+            position: relative;
+        }
+
+        .glass-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #455a64;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Circular Progress */
+        .progress-circle {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(closest-side, white 80%, transparent 0% 100%),
+                        conic-gradient(var(--sky-main) 55%, #e1f5fe 0);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--sky-main);
+        }
+
+        /* Progress Mini Bars */
+        .bar-container {
+            margin-top: 15px;
+        }
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .bar-track {
+            height: 8px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--sky-main);
+            border-radius: 10px;
+        }
+
+        /* Flashcard Preview */
+        .card-view {
+            background: #fff;
+            border: 2px dashed #b3e5fc;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .kanji-display {
+            font-size: 4rem;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .btn-sky {
+            background: var(--sky-main);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-sky:hover {
+            transform: translateY(-2px);
+            background: #0096d1;
+        }
+
+        /* Quiz UI */
+        .option-box {
+            background: white;
+            border: 1px solid #e1f5fe;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .option-box:hover {
+            border-color: var(--sky-main);
+            background: var(--sky-bg);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">
+            <span class="brand-icon">☁️</span>
+            <span>Sky Japanese</span>
+        </div>
+        <ul>
+            <li class="active">🏠 Dashboard</li>
+            <li>📖 Hiragana/Katakana</li>
+            <li>🏮 N5 Kanji</li>
+            <li>📝 N5 Grammar</li>
+            <li>📚 N5 Vocabulary</li>
+            <li>🎧 Listening</li>
+            <li>🎯 Mock Tests</li>
+        </ul>
+        <div style="margin-top: auto;">
+            <li>⚙️ Settings</li>
+        </div>
+    </nav>
+
+    <main>
+        <header>
+            <div class="user-greeting">
+                <h1>Ohayou, Andi! 🌤️</h1>
+                <p>Siap melanjutkan perjalanan N5 hari ini?</p>
+            </div>
+            <div class="status-badge">
+                <span>📍 Level Goal:</span>
+                <strong style="color: var(--sky-main);">JLPT N5</strong>
+            </div>
+        </header>
+
+        <div class="grid-container">
+            <!-- Progress Section -->
+            <div class="glass-card">
+                <h3>Your Progress 📊</h3>
+                <div class="progress-circle">55%</div>
+                
+                <div class="bar-container">
+                    <div class="bar-label"><span>Kana Mastery</span> <span>90%</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-label"><span>Grammar</span> <span>35%</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 35%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Flashcard Section -->
+            <div class="glass-card">
+                <h3>Daily Kanji 💡</h3>
+                <div class="card-view">
+                    <span class="kanji-display">学</span>
+                    <p style="color: #90a4ae; font-weight: 500;">Gaku / mana(bu)</p>
+                </div>
+                <button class="btn-sky">Pelajari 10 Kartu Baru</button>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="glass-card">
+                <h3>Quick Quiz ⚡ <span style="font-size: 0.8rem; background: #ffebee; color: #d32f2f; padding: 4px 8px; border-radius: 5px;">05:00</span></h3>
+                <p style="margin-bottom: 20px; font-weight: 600;">Pilihlah kata tanya yang tepat:</p>
+                <div style="background: var(--sky-light); padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-size: 1.2rem;">
+                    それは ____ ですか。
+                </div>
+                <div class="option-box"><input type="radio" name="sky-q"> 1. だれ (Dare)</div>
+                <div class="option-box"><input type="radio" name="sky-q"> 2. どこ (Doko)</div>
+                <div class="option-box"><input type="radio" name="sky-q"> 3. なん (Nan)</div>
+                <div class="option-box"><input type="radio" name="sky-q"> 4. どちら (Dochira)</div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
